@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAR SERVIS GARAGE </title>
+<link rel="stylesheet" href="style.css">
+
+<body>
+
+<header>
+    <h1>CAR SERVIS GARAGE </h1>
+    <p>Автосервіс нового рівня</p>
+</header>
+
+<nav>
+    <a href="#services">Послуги</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#admin">Адмінка</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Ремонт авто як у преміум сервісі</h2>
+        <button onclick="openModal()" class="btn">Записатися</button>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+    <h2>Послуги</h2>
+
+    <div class="grid">
+        <div class="card">Зварювальні роботи</div>
+        <div class="card">Шиномонтаж</div>
+        <div class="card">Заміна масла</div>
+        <div class="card">Заміна колодок</div>
+    </div>
+</section>
+<section class="price" id="price">
+    <h2>Прайс-лист послуг</h2>
+
+    <div class="price-grid">
+
+        <div class="price-card">
+            <h3>Зварювальні роботи</h3>
+            <p>Ремонт кузова, металу</p>
+            <span>від 500 грн</span>
+        </div>
+
+        <div class="price-card">
+            <h3>Шиномонтаж</h3>
+            <p>Балансування + заміна шин</p>
+            <span>від 300 грн</span>
+        </div>
+
+        <div class="price-card">
+            <h3>Заміна масла</h3>
+            <p>Моторне масло + фільтр</p>
+            <span>від 400 грн</span>
+        </div>
+
+        <div class="price-card">
+            <h3>Заміна колодок</h3>
+            <p>Гальмівна система</p>
+            <span>від 600 грн</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" class="calc">
+    <h2>Калькулятор ремонту</h2>
+
+    <select id="service">
+        <option value="500">Зварювання — 500 грн</option>
+        <option value="300">Шиномонтаж — 300 грн</option>
+        <option value="400">Заміна масла — 400 грн</option>
+        <option value="600">Колодки — 600 грн</option>
+    </select>
+
+    <input type="number" id="qty" placeholder="Кількість робіт" value="1">
+
+    <button class="btn" onclick="calcPrice()">Розрахувати</button>
+
+    <h3 id="result"></h3>
+</section>
+<section class="ai">
+    <h2>AI Помічник СТО</h2>
+
+    <input id="question" placeholder="Опишіть проблему авто...">
+    <button class="btn" onclick="aiHelp()">Отримати пораду</button>
+
+    <p id="aiResult"></p>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="admin">
+    
+</section>
+
+<footer>
+    © CAR SERVIS GARAGE PRO
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="box">
+        <h2>Запис</h2>
+
+        <input id="name" placeholder="Ім'я">
+        <input id="phone" placeholder="Телефон">
+        <input id="work" placeholder="Послуга">
+
+        <button class="btn" onclick="saveOrder()">Відправити</button>
+        <button class="close" onclick="closeModal()">Закрити</button>
+
+        <p id="msg"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<div class="online-status">
+    <span class="dot"></span>
+    Ми онлайн зараз
+</div>
+<section class="contact">
+    <h2>📞 Контакти</h2>
+
+    <p>📱 Телефон: +380 97 557 09 08</p>
+
+    <div class="social">
+
+        <!-- TELEGRAM -->
+        <a class="tg" target="_blank"
+           href="https://t.me/carservice_skala">
+           💬 Написати в Telegram
+        </a>
+
+        <!-- VIBER -->
+        <a class="viber" target="_blank"
+           href="viber://chat?number=+380975570908">
+           📞 Написати у Viber
+        </a>
+
+    </div>
+</section>
+
+<section class="map-section">
+    <h2>Ми на карті</h2>
+
+    <iframe 
+        src="https://www.google.com/maps?q=Скала-Подільська+вулиця+Крушельницької+54&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0;border-radius:12px;"
+        loading="lazy">
+    </iframe>
+
+    <a class="btn" target="_blank"
+       href="https://www.google.com/maps/dir/?api=1&destination=Скала-Подільська+вулиця+Крушельницької+54">
+       Побудувати маршрут
+    </a>
+</section>
+
+<div class="ai-chat" id="aiChat">
+
+    <div class="ai-header">
+        🤖 AI-Оператор CAR GARAGE
+        <span class="online-dot"></span>
+    </div>
+
+    <div class="ai-body" id="aiBody">
+        <div class="ai-msg bot">Привіт 👋 Я AI-оператор. Опиши проблему авто.</div>
+    </div>
+
+    <input id="aiInput" placeholder="Наприклад: не заводиться авто">
+    <button onclick="sendAI()" class="btn">Надіслати</button>
+
+</div>
+
+<section class="geo">
+    <h2>📍 Ваша геолокація</h2>
+
+    <button class="btn" onclick="getLocation()">Показати відстань до СТО</button>
+
+    <p id="geoResult"></p>
+</section>
+
+<section class="services fade"></section>
+
+<div class="logo">
+    <span>CAR</span>
+    <small>SERVIS GARAGE</small>
+</div>
